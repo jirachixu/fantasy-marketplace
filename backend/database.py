@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 from psycopg_pool import ConnectionPool
 from psycopg.rows import dict_row
+from contextlib import contextmanager
 
 DB_URL = os.environ.get("DATABASE_URL", "postgresql://postgres:password@localhost:5432/fantasy_marketplace")
 
@@ -13,12 +14,15 @@ pool = ConnectionPool(
     kwargs={"row_factory": dict_row} # Automatically convert rows to dictionaries
 )
 
+@contextmanager # contextmanager defines __enter__ and __exit__ methods to allow for use in a with block
 def get_connection():
     """
     Get a connection from the connection pool.
     Returns:
         A connection object from the connection pool.
     """
+    if pool.closed:
+        pool.open()
     with pool.connection() as conn:
         yield conn
         
@@ -51,6 +55,5 @@ def reset_db():
             cur.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
         conn.commit()
         
-    with pool:
-        init_db()
+    init_db()
     print("Database reset successfully.")

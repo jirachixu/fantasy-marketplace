@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS users (
-    id SERIAL PRIMARY KEY,
+    uid SERIAL PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     gold_balance INT NOT NULL DEFAULT 1000 CHECK (gold_balance >= 0),
@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS materials (
 );
 
 CREATE TABLE IF NOT EXISTS user_materials (
-    user_id INT REFERENCES users(id) ON DELETE CASCADE, -- if a user is deleted, their materials are also deleted
+    user_id INT REFERENCES users(uid) ON DELETE CASCADE, -- if a user is deleted, their materials are also deleted
     material_id INT REFERENCES materials(id) ON DELETE CASCADE,
     quantity INT NOT NULL DEFAULT 0 CHECK (quantity >= 0),
     PRIMARY KEY (user_id, material_id)
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS item_types (
 
 CREATE TABLE IF NOT EXISTS items (
     id SERIAL PRIMARY KEY,
-    owner_id INT REFERENCES users(id) ON DELETE CASCADE,
+    owner_id INT REFERENCES users(uid) ON DELETE CASCADE,
     item_type VARCHAR(50) REFERENCES item_types(id) ON DELETE CASCADE,
     name VARCHAR(100) NOT NULL,
     base VARCHAR(50) NOT NULL,
@@ -72,14 +72,15 @@ CREATE TABLE IF NOT EXISTS item_tags (
 
 CREATE TABLE IF NOT EXISTS runes (
     id SERIAL PRIMARY KEY,
-    owner_id INT REFERENCES users(id) ON DELETE CASCADE,
+    owner_id INT REFERENCES users(uid) ON DELETE CASCADE,
     rune_name VARCHAR(100) NOT NULL,
     description TEXT NOT NULL,
     stat_to_modify VARCHAR(50) NOT NULL,
     multiplier FLOAT NOT NULL,
     is_slotted BOOLEAN NOT NULL DEFAULT FALSE,
     apply_to VARCHAR(50) NOT NULL CHECK (apply_to IN ('weapon', 'armor')),
-    is_elemental BOOLEAN NOT NULL DEFAULT FALSE
+    is_elemental BOOLEAN NOT NULL DEFAULT FALSE,
+    is_listed BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE IF NOT EXISTS item_sockets (
@@ -102,21 +103,63 @@ CREATE TABLE IF NOT EXISTS crafting_recipe_materials (
     PRIMARY KEY (recipe_id, material_id)
 );
 
-CREATE TABLE IF NOT EXISTS marketplace_listings (
+CREATE TABLE IF NOT EXISTS item_market_listings (
     id SERIAL PRIMARY KEY,
     item_id INT REFERENCES items(id) ON DELETE CASCADE,
-    seller_id INT REFERENCES users(id) ON DELETE CASCADE,
+    seller_id INT REFERENCES users(uid) ON DELETE CASCADE,
     price INT NOT NULL CHECK (price > 0),
     status VARCHAR(20) NOT NULL CHECK (status IN ('active', 'sold', 'cancelled')),
     listed_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
+CREATE UNIQUE INDEX IF NOT EXISTS unique_active_item_listing ON item_market_listings(item_id) WHERE (status = 'active');
 
-CREATE TABLE IF NOT EXISTS marketplace_transactions (
+CREATE TABLE IF NOT EXISTS item_market_transactions (
     id SERIAL PRIMARY KEY,
-    listing_id INT REFERENCES marketplace_listings(id) ON DELETE SET NULL,
-    buyer_id INT REFERENCES users(id) ON DELETE CASCADE,
-    seller_id INT REFERENCES users(id) ON DELETE SET NULL,
+    listing_id INT REFERENCES item_market_listings(id) ON DELETE SET NULL,
+    buyer_id INT REFERENCES users(uid) ON DELETE SET NULL,
+    seller_id INT REFERENCES users(uid) ON DELETE SET NULL,
     item_id INT REFERENCES items(id) ON DELETE SET NULL,
+    transaction_price INT NOT NULL CHECK (transaction_price > 0),
+    transaction_time TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS rune_market_listings (
+    id SERIAL PRIMARY KEY,
+    rune_id INT REFERENCES runes(id) ON DELETE CASCADE,
+    seller_id INT REFERENCES users(uid) ON DELETE CASCADE,
+    price INT NOT NULL CHECK (price > 0),
+    status VARCHAR(20) NOT NULL CHECK (status IN ('active', 'sold', 'cancelled')),
+    listed_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS unique_active_rune_listing ON rune_market_listings(rune_id) WHERE (status = 'active');
+
+CREATE TABLE IF NOT EXISTS rune_market_transactions (
+    id SERIAL PRIMARY KEY,
+    listing_id INT REFERENCES rune_market_listings(id) ON DELETE SET NULL,
+    buyer_id INT REFERENCES users(uid) ON DELETE SET NULL,
+    seller_id INT REFERENCES users(uid) ON DELETE SET NULL,
+    rune_id INT REFERENCES runes(id) ON DELETE SET NULL,
+    transaction_price INT NOT NULL CHECK (transaction_price > 0),
+    transaction_time TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS material_market_listings (
+    id SERIAL PRIMARY KEY,
+    material_id INT REFERENCES materials(id) ON DELETE CASCADE,
+    seller_id INT REFERENCES users(uid) ON DELETE CASCADE,
+    price_per_unit INT NOT NULL CHECK (price_per_unit > 0),
+    quantity INT NOT NULL CHECK (quantity > 0),
+    status VARCHAR(20) NOT NULL CHECK (status IN ('active', 'sold', 'cancelled')),
+    listed_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS material_market_transactions (
+    id SERIAL PRIMARY KEY,
+    listing_id INT REFERENCES material_market_listings(id) ON DELETE SET NULL,
+    buyer_id INT REFERENCES users(uid) ON DELETE SET NULL,
+    seller_id INT REFERENCES users(uid) ON DELETE SET NULL,
+    material_id INT REFERENCES materials(id) ON DELETE SET NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
     transaction_price INT NOT NULL CHECK (transaction_price > 0),
     transaction_time TIMESTAMP NOT NULL DEFAULT NOW()
 );

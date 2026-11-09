@@ -1,0 +1,199 @@
+{
+    "Weapon": {
+        "Staff": {
+            "Wood": 3,
+            "Crystal": 2,
+            "Rune Shard": 1
+        },
+        "Grimoire": {
+            "Leather": 2,
+            "Cloth": 3,
+            "Rune Shard": 2
+        },
+        "Rune": {
+            "Rune Shard": 3,
+            "Crystal": 1,
+            "Obsidian": 1
+        },
+        "Wand": {
+            "Wood": 2,
+            "Crystal": 1,
+            "Rune Shard": 1
+        },
+        "Orb": {
+            "Crystal": 3,
+            "Obsidian": 1,
+            "Rune Shard": 2
+        },
+        "Sword": {
+            "Iron": 3,
+            "Wood": 1,
+            "Leather": 1
+        },
+        "Dagger": {
+            "Iron": 2,
+            "Leather": 1
+        },
+        "Axe": {
+            "Iron": 3,
+            "Wood": 2
+        },
+        "Mace": {
+            "Iron": 4,
+            "Wood": 1
+        },
+        "Spear": {
+            "Wood": 3,
+            "Iron": 2,
+            "Leather": 1
+        },
+        "Hammer": {
+            "Iron": 3,
+            "Wood": 2,
+            "Leather": 1
+        },
+        "Longsword": {
+            "Iron": 4,
+            "Leather": 1,
+            "Obsidian": 1
+        },
+        "Bow": {
+            "Wood": 3,
+            "Cloth": 1,
+            "Leather": 1
+        },
+        "Crossbow": {
+            "Wood": 3,
+            "Iron": 2,
+            "Leather": 1
+        },
+        "Throwing Knife": {
+            "Iron": 2,
+            "Leather": 1
+        },
+        "Slingshot": {
+            "Wood": 2,
+            "Leather": 2
+        },
+        "Longbow": {
+            "Wood": 4,
+            "Leather": 2,
+            "Dragon Scale": 1
+        }
+    },
+    "Armor": {
+        "Full Plate": {
+            "Iron": 5,
+            "Leather": 2,
+            "Dragon Scale": 1
+        },
+        "Greathelm": {
+            "Iron": 3,
+            "Leather": 1
+        },
+        "Tower Shield": {
+            "Iron": 4,
+            "Wood": 2,
+            "Obsidian": 1
+        },
+        "Plate Greaves": {
+            "Iron": 3,
+            "Leather": 2
+        },
+        "Steel Gauntlets": {
+            "Iron": 2,
+            "Leather": 1
+        },
+        "Reinforced Leather Vest": {
+            "Leather": 4,
+            "Iron": 1,
+            "Cloth": 1
+        },
+        "Ranger Cowl": {
+            "Leather": 2,
+            "Cloth": 2
+        },
+        "Camouflage Cloak": {
+            "Cloth": 4,
+            "Leather": 1
+        },
+        "Stalker Boots": {
+            "Leather": 3,
+            "Cloth": 1
+        },
+        "Archer Bracers": {
+            "Leather": 2,
+            "Wood": 1
+        },
+        "Arcane Robe": {
+            "Cloth": 4,
+            "Crystal": 2,
+            "Rune Shard": 2
+        },
+        "Wizard Hat": {
+            "Cloth": 3,
+            "Crystal": 1,
+            "Rune Shard": 1
+        },
+        "Mystic Mantle": {
+            "Cloth": 3,
+            "Crystal": 2
+        },
+        "Enchanted Slippers": {
+            "Cloth": 2,
+            "Leather": 1,
+            "Rune Shard": 1
+        },
+        "Spellweaver Gloves": {
+            "Cloth": 2,
+            "Crystal": 1,
+            "Rune Shard": 1
+        },
+        "Shadow Garb": {
+            "Leather": 3,
+            "Cloth": 2,
+            "Obsidian": 1
+        },
+        "Nightshade Mask": {
+            "Leather": 2,
+            "Cloth": 1,
+            "Obsidian": 1
+        },
+        "Silent Treads": {
+            "Leather": 3,
+            "Cloth": 1
+        },
+        "Leather Vambraces": {
+            "Leather": 2,
+            "Iron": 1
+        },
+        "Shrouded Hood": {
+            "Cloth": 3,
+            "Leather": 1,
+            "Obsidian": 1
+        },
+        "Bearskin Harness": {
+            "Leather": 4,
+            "Dragon Scale": 1,
+            "Iron": 1
+        },
+        "Horned Skullcap": {
+            "Leather": 2,
+            "Iron": 2,
+            "Obsidian": 1
+        },
+        "Rawhide Greaves": {
+            "Leather": 3,
+            "Cloth": 1
+        },
+        "Spiked Bracers": {
+            "Leather": 2,
+            "Iron": 2
+        },
+        "War Belt": {
+            "Leather": 3,
+            "Iron": 1,
+            "Dragon Scale": 1
+        }
+    }
+}

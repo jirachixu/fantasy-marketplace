@@ -1,6 +1,12 @@
+'''
+This module defines models for each object type in the database. These are primarily used to generate
+said objects and their properties to populate the database.
+'''
+
 import random
 from constants import LOOT_TAGS, ELEMENTAL_TAGS, RUNES
 import abc
+from dataclasses import dataclass, field
 
 class Item(abc.ABC):
     def __init__(self, name: str, tags: list[str]):
@@ -11,15 +17,15 @@ class Item(abc.ABC):
     def _calculate_effective_stats(self, base_stats: dict[str, float]) -> dict[str, float]:
         pass
 
+@dataclass(slots=True)
 class Rune():
-    def __init__(self, rune_name: str, description: str, stat_to_modify: str, multiplier: float, apply_to: str, is_elemental: bool):
-        self.rune_name = rune_name
-        self.description = description
-        self.stat_to_modify = stat_to_modify
-        self.multiplier = multiplier
-        self.apply_to = apply_to
-        self.is_elemental = is_elemental
-        self.is_slotted = False
+    rune_name: str
+    description: str
+    stat_to_modify: str
+    multiplier: float
+    apply_to: str
+    is_elemental: bool
+    is_slotted: bool = False
 
     def __str__(self):
         return f"{self.rune_name}: {self.description} (Modifies {self.stat_to_modify})"
@@ -92,6 +98,11 @@ class Weapon(Item):
         rune.is_slotted = True
         if rune.is_elemental:
             self.stats[rune.stat_to_modify] += 4.0
+        elif rune.stat_to_modify == "damage":
+            if self.damage_type == "physical":
+                self.stats["physical_damage"] *= rune.multiplier
+            elif self.damage_type == "magical":
+                self.stats["magic_damage"] *= rune.multiplier
         else:
             self.stats[rune.stat_to_modify] *= rune.multiplier
 
@@ -163,3 +174,17 @@ class Armor(Item):
     def __str__(self):
         tags_str = ', '.join(f"{tag} ({source})" for tag, source in self.tags)
         return f"{self.name} ({', '.join(f'{stat}: {value}' for stat, value in self.stats.items())}, Tags: {tags_str})"
+
+@dataclass(slots=True)
+class User():
+    username: str
+    password: str
+    items: list[Item] = field(default_factory=list)
+    runes: list[Rune] = field(default_factory=list)
+    material_inventory: dict[str, int] = field(default_factory=dict)
+    
+    def __str__(self):
+        return f"User: {self.username}, \
+            Items: {[item.name for item in self.items[:5]] if len(self.items) >= 5 else self.items}, \
+            Runes: {[rune.rune_name for rune in self.runes[:5]] if len(self.runes) >= 5 else self.runes}, \
+            Materials: {self.material_inventory}"
