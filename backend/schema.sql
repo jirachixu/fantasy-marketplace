@@ -163,3 +163,13 @@ CREATE TABLE IF NOT EXISTS material_market_transactions (
     transaction_price INT NOT NULL CHECK (transaction_price > 0),
     transaction_time TIMESTAMP NOT NULL DEFAULT NOW()
 );
+
+CREATE INDEX IF NOT EXISTS idx_items_owner_id ON items(owner_id, id DESC);
+CREATE INDEX IF NOT EXISTS idx_runes_owner_id ON runes(owner_id, id DESC);
+CREATE INDEX IF NOT EXISTS idx_items_base ON items(base);
+CREATE INDEX IF NOT EXISTS idx_items_level ON items(level);
+CREATE INDEX IF NOT EXISTS idx_item_tags_tag ON item_tags(tag);
+CREATE INDEX IF NOT EXISTS idx_runes_stat_to_modify ON runes(stat_to_modify);
+CREATE INDEX IF NOT EXISTS idx_item_listings_listed_at ON item_market_listings(listed_at DESC);
+CREATE INDEX IF NOT EXISTS idx_rune_listings_listed_at ON rune_market_listings(listed_at DESC);
+CREATE INDEX IF NOT EXISTS idx_material_listings_listed_at ON material_market_listings(listed_at DESC);
